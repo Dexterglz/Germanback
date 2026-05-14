@@ -1,25 +1,26 @@
-import express from "express"
-import cors from "cors"
-import { getConnection } from "./db.js"
+import express from "express";
+import cors from "cors";
+import { getConnection } from "./db.js";
 
-const app = express()
+const app = express();
 
-app.use(cors())
-app.use(express.json())
+app.use(cors());
+app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("Backend funcionando 🚀")
-})
+  res.send("Backend funcionando 🚀");
+});
 
 app.get("/users", async (req, res) => {
   try {
-    const pool = await getConnection()
-    const result = await pool.request().query("SELECT * FROM usuarios")
+    const pool = await getConnection();
+    const result = await pool.request().query("SELECT * FROM usuarios");
 
-    res.json(result.recordset)
+    res.json(result.recordset);
   } catch (error) {
-    res.status(500).send(error.message)
+    res.status(500).send(error.message);
   }
-})
+});
 
-export default app
+/* 👇 ESTA LINEA ES LA IMPORTANTE */
+export default app;

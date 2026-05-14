@@ -1,20 +1,19 @@
-var express = require('express');
-var path = require('path');
-var cookieParser = require('cookie-parser');
-var logger = require('morgan');
+import express from "express";
 
-var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
+import authRoutes from "./app/controllers/auth.js";
+import institutionRoutes from "./app/controllers/institutions.js";
+import doctorRoutes from "./app/controllers/doctors.js";
+import patientRoutes from "./app/controllers/patients.js";
+import appointmentRoutes from "./app/controllers/appointments.js";
 
-var app = express();
+const app = express();
 
-app.use(logger('dev'));
 app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/', indexRouter);
-app.use('/users', usersRouter);
+app.use("/auth", authRoutes);
+app.use("/institutions", institutionRoutes);
+app.use("/doctors", doctorRoutes);
+app.use("/patients", patientRoutes);
+app.use("/appointments", appointmentRoutes);
 
-module.exports = app;
+app.listen(3000, () => console.log("Servidor OK 🚀"));
